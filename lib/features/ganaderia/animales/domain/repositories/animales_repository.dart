@@ -1,6 +1,6 @@
+// features/ganaderia/animales/domain/repositories/animales_repository.dart
 import '../entities/animal_entity.dart';
 
-// Contrato abstracto — define QUÉ puede hacer el repositorio de animales
 abstract class AnimalesRepository {
   Future<List<AnimalEntity>> getAnimales(String token);
   Future<AnimalEntity> crearAnimal(String token, Map<String, dynamic> datos);

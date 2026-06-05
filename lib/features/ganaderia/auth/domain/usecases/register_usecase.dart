@@ -1,7 +1,7 @@
+// features/ganaderia/auth/domain/usecases/register_usecase.dart
 import '../entities/usuario_entity.dart';
 import '../repositories/auth_repository.dart';
 
-// Caso de uso: registrar nuevo usuario
 class RegisterUseCase {
   final AuthRepository repository;
   RegisterUseCase(this.repository);

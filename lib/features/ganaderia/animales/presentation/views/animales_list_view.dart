@@ -1,4 +1,4 @@
-//features/ganaderia/animales/presentation/views/animales_list_view.dart
+// features/ganaderia/animales/presentation/views/animales_list_view.dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../auth/presentation/viewmodels/auth_viewmodel.dart';
@@ -7,7 +7,6 @@ import '../viewmodels/animales_viewmodel.dart';
 import 'animal_detail_view.dart';
 import 'animal_form_view.dart';
 
-/// Pantalla principal que muestra la lista de animales
 class AnimalesListView extends StatefulWidget {
   const AnimalesListView({super.key});
 
@@ -19,13 +18,11 @@ class _AnimalesListViewState extends State<AnimalesListView> {
   @override
   void initState() {
     super.initState();
-    // Cargar animales al iniciar la pantalla
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<AnimalesViewModel>().cargarAnimales();
     });
   }
 
-  /// Devuelve un ícono según la especie del animal
   Widget _getEspecieIcon(String especie) {
     switch (especie.toLowerCase()) {
       case 'bovino':
@@ -52,7 +49,6 @@ class _AnimalesListViewState extends State<AnimalesListView> {
       backgroundColor: const Color(0xFFF1F8E9),
       body: CustomScrollView(
         slivers: [
-          // APPBAR con gradiente y SliverAppBar
           SliverAppBar(
             expandedHeight: 140,
             floating: false,
@@ -78,24 +74,23 @@ class _AnimalesListViewState extends State<AnimalesListView> {
                   children: [
                     Positioned(
                       right: -20,
-                      top: -20,
+                      top: -40,
                       child: Container(
                         width: 150,
                         height: 150,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: Colors.white.withOpacity(0.05),
+                          color: Colors.white.withValues(alpha: 0.05),
                         ),
                       ),
                     ),
-                    // Contador de animales
                     Positioned(
                       bottom: 50,
                       right: 20,
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.2),
+                          color: Colors.white.withValues(alpha: 0.2),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
@@ -122,8 +117,6 @@ class _AnimalesListViewState extends State<AnimalesListView> {
               ),
             ],
           ),
-
-          // CONTENIDO — lista o estado vacío
           SliverToBoxAdapter(
             child: animalesVM.isLoading && animalesVM.animales.isEmpty
                 ? const SizedBox(
@@ -175,7 +168,7 @@ class _AnimalesListViewState extends State<AnimalesListView> {
                                 borderRadius: BorderRadius.circular(16),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black.withOpacity(0.06),
+                                    color: Colors.black.withValues(alpha: 0.06),
                                     blurRadius: 10,
                                     offset: const Offset(0, 4),
                                   ),
@@ -213,7 +206,7 @@ class _AnimalesListViewState extends State<AnimalesListView> {
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 8, vertical: 2),
                                           decoration: BoxDecoration(
-                                            color: const Color(0xFF2E7D32).withOpacity(0.1),
+                                            color: const Color(0xFF2E7D32).withValues(alpha: 0.1),
                                             borderRadius: BorderRadius.circular(8),
                                           ),
                                           child: Text(
@@ -255,8 +248,6 @@ class _AnimalesListViewState extends State<AnimalesListView> {
           ),
         ],
       ),
-
-      // FAB con gradiente
       floatingActionButton: Container(
         decoration: BoxDecoration(
           gradient: const LinearGradient(
@@ -265,7 +256,7 @@ class _AnimalesListViewState extends State<AnimalesListView> {
           borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFF2E7D32).withOpacity(0.4),
+              color: const Color(0xFF2E7D32).withValues(alpha: 0.4),
               blurRadius: 12,
               offset: const Offset(0, 4),
             ),

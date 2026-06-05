@@ -1,3 +1,4 @@
+// features/ganaderia/animales/domain/usecases/eliminar_animal_usecase.dart
 import '../repositories/animales_repository.dart';
 
 class EliminarAnimalUseCase {

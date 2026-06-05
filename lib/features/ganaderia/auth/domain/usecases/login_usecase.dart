@@ -1,8 +1,7 @@
+// features/ganaderia/auth/domain/usecases/login_usecase.dart
 import '../entities/usuario_entity.dart';
 import '../repositories/auth_repository.dart';
 
-// Caso de uso: iniciar sesión
-// Una clase = una sola acción del negocio
 class LoginUseCase {
   final AuthRepository repository;
   LoginUseCase(this.repository);

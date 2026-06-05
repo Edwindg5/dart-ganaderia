@@ -1,4 +1,4 @@
-//features/ganaderia/animales/data/models/animal_model.dart
+// features/ganaderia/animales/data/models/animal_model.dart
 import 'dart:convert';
 import '../../domain/entities/animal_entity.dart';
 

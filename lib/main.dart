@@ -1,24 +1,21 @@
+// main.dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'app.dart';
-import 'di/injection_container.dart';
+import 'features/ganaderia/auth/di/auth_injection.dart';
+import 'features/ganaderia/animales/di/animales_injection.dart';
 
-// Punto de entrada de la aplicación
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
   runApp(
-    // MultiProvider registra todos los ViewModels
-    // Las instancias vienen del InjectionContainer (inyección manual)
     MultiProvider(
       providers: [
-        // context.watch<AuthViewModel>() y context.read<AuthViewModel>()
-        // ya funcionan en cualquier widget debajo de este árbol
         ChangeNotifierProvider(
-          create: (_) => InjectionContainer.authViewModel,
+          create: (_) => AuthInjection.authViewModel,
         ),
         ChangeNotifierProvider(
-          create: (_) => InjectionContainer.animalesViewModel,
+          create: (_) => AnimalesInjection.animalesViewModel,
         ),
       ],
       child: const MyApp(),

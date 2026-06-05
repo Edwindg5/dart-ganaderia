@@ -1,10 +1,9 @@
-//core/screens/gps_check_screen.dart
+// core/screens/gps_check_screen.dart
 import 'package:flutter/material.dart';
 import '../../core/services/fake_gps_detector.dart';
 
-// Pantalla guardia que verifica el GPS antes de entrar al Login
 class GpsCheckScreen extends StatefulWidget {
-  final Widget siguientePantalla; // A dónde ir si el GPS es real
+  final Widget siguientePantalla;
 
   const GpsCheckScreen({super.key, required this.siguientePantalla});
 
@@ -18,25 +17,15 @@ class _GpsCheckScreenState extends State<GpsCheckScreen> {
   @override
   void initState() {
     super.initState();
-    // Verificar GPS al iniciar la pantalla
     _verificarGPS();
   }
 
-  // Método principal de verificación
   Future<void> _verificarGPS() async {
     setState(() => _verificando = true);
-
-    // Pequeña pausa para mostrar la animación
     await Future.delayed(const Duration(milliseconds: 800));
-
-    // Verificar GPS
     final estado = await FakeGPSDetector().verificarUnaVez();
-
     if (!mounted) return;
-
     setState(() => _verificando = false);
-
-    // Mostrar resultado según el estado
     if (estado == GPSStatus.real) {
       _mostrarDialogoReal();
     } else if (estado == GPSStatus.falso) {
@@ -46,7 +35,6 @@ class _GpsCheckScreenState extends State<GpsCheckScreen> {
     }
   }
 
-  // GPS verificado → permitir acceso
   void _mostrarDialogoReal() {
     showDialog(
       context: context,
@@ -60,7 +48,6 @@ class _GpsCheckScreenState extends State<GpsCheckScreen> {
                 backgroundColor: const Color(0xFF2E7D32)),
             onPressed: () {
               Navigator.of(context).pop();
-              // Navegar al Login
               Navigator.of(context).pushReplacement(
                 MaterialPageRoute(
                     builder: (_) => widget.siguientePantalla),
@@ -74,7 +61,6 @@ class _GpsCheckScreenState extends State<GpsCheckScreen> {
     );
   }
 
-  // GPS falso → bloquear acceso
   void _mostrarDialogoFalso() {
     showDialog(
       context: context,
@@ -90,7 +76,6 @@ class _GpsCheckScreenState extends State<GpsCheckScreen> {
                 backgroundColor: const Color(0xFFC62828)),
             onPressed: () {
               Navigator.of(context).pop();
-              // Volver a verificar
               _verificarGPS();
             },
             child: const Text('Reintentar',
@@ -101,7 +86,6 @@ class _GpsCheckScreenState extends State<GpsCheckScreen> {
     );
   }
 
-  // GPS no disponible → pedir activar
   void _mostrarDialogoDesconocido() {
     showDialog(
       context: context,
@@ -134,7 +118,6 @@ class _GpsCheckScreenState extends State<GpsCheckScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Ícono de ganado
             const Text('🐄', style: TextStyle(fontSize: 80)),
             const SizedBox(height: 24),
             const Text(
@@ -147,7 +130,6 @@ class _GpsCheckScreenState extends State<GpsCheckScreen> {
             ),
             const SizedBox(height: 40),
             if (_verificando) ...[
-              // Mostrar carga mientras verifica
               const CircularProgressIndicator(
                 color: Color(0xFF2E7D32),
               ),

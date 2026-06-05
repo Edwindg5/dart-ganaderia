@@ -1,4 +1,4 @@
-//features/ganaderia/animales/domain/entities/animal_entity.dart
+// features/ganaderia/animales/domain/entities/animal_entity.dart
 class AnimalEntity {
   final int id;
   final String nombre;

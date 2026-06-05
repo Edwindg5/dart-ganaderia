@@ -1,3 +1,4 @@
+// features/ganaderia/animales/presentation/viewmodels/animales_viewmodel.dart
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../domain/entities/animal_entity.dart';
@@ -6,7 +7,6 @@ import '../../domain/usecases/crear_animal_usecase.dart';
 import '../../domain/usecases/actualizar_animal_usecase.dart';
 import '../../domain/usecases/eliminar_animal_usecase.dart';
 
-// ViewModel de animales — recibe UseCases por inyección de dependencias
 class AnimalesViewModel extends ChangeNotifier {
   final GetAnimalesUseCase      _getAnimalesUseCase;
   final CrearAnimalUseCase      _crearAnimalUseCase;
@@ -20,23 +20,18 @@ class AnimalesViewModel extends ChangeNotifier {
     this._eliminarAnimalUseCase,
   );
 
-  // ── Estado observable ─────────────────────────────────────────────
   bool _isLoading            = false;
   String? _errorMessage;
   List<AnimalEntity> _animales = [];
 
-  // ── Getters ───────────────────────────────────────────────────────
   bool get isLoading              => _isLoading;
   String? get errorMessage        => _errorMessage;
   List<AnimalEntity> get animales => _animales;
 
-  // ── Obtener token guardado ────────────────────────────────────────
   Future<String> _obtenerToken() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getString('token') ?? '';
   }
-
-  // ── Métodos del CRUD ──────────────────────────────────────────────
 
   Future<void> cargarAnimales() async {
     _setLoading(true);

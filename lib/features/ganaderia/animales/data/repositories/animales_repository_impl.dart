@@ -1,3 +1,4 @@
+// features/ganaderia/animales/data/repositories/animales_repository_impl.dart
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../../../../../core/constants/api_constants.dart';
@@ -5,7 +6,6 @@ import '../../domain/entities/animal_entity.dart';
 import '../../domain/repositories/animales_repository.dart';
 import '../models/animal_model.dart';
 
-// Implementación concreta del AnimalesRepository
 class AnimalesRepositoryImpl implements AnimalesRepository {
 
   @override

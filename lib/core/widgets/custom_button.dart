@@ -1,7 +1,6 @@
+// core/widgets/custom_button.dart
 import 'package:flutter/material.dart';
 
-// Botón reutilizable con estado de carga
-// Acepta tanto 'text' como alias para compatibilidad
 class CustomButton extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;
@@ -20,7 +19,6 @@ class CustomButton extends StatelessWidget {
       width: double.infinity,
       height: 50,
       child: ElevatedButton(
-        // Deshabilitar mientras carga para evitar múltiples envíos
         onPressed: isLoading ? null : onPressed,
         child: isLoading
             ? const SizedBox(

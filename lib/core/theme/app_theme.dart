@@ -1,20 +1,13 @@
-//core/theme/app_theme.dart
+// core/theme/app_theme.dart
 import 'package:flutter/material.dart';
 
-/// Configuración del tema Material 3 para la aplicación
 class AppTheme {
-  /// Color primario (verde oscuro)
   static const Color primaryColor = Color(0xFF2E7D32);
-  /// Color secundario (verde claro)
   static const Color secondaryColor = Color(0xFF81C784);
-  /// Color de fondo (verde muy claro)
   static const Color backgroundColor = Color(0xFFF1F8E9);
-  /// Color de error (rojo oscuro)
   static const Color errorColor = Color(0xFFC62828);
-  /// Color de texto (verde muy oscuro)
   static const Color textColor = Color(0xFF1B5E20);
 
-  /// Obtiene el tema claro de la aplicación
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,

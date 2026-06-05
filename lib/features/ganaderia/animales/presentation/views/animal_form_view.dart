@@ -1,11 +1,10 @@
-//features/ganaderia/animales/presentation/views/animal_form_view.dart
+// features/ganaderia/animales/presentation/views/animal_form_view.dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../domain/entities/animal_entity.dart';
 import '../viewmodels/animales_viewmodel.dart';
 import '../../../../../core/widgets/custom_button.dart';
 
-/// Formulario para agregar o editar un animal
 class AnimalFormView extends StatefulWidget {
   final AnimalEntity? animal;
 
@@ -31,7 +30,6 @@ class _AnimalFormViewState extends State<AnimalFormView> {
   @override
   void initState() {
     super.initState();
-    // Inicializar controladores con datos si es edición
     _nombreController = TextEditingController(text: widget.animal?.nombre ?? '');
     _pesoController = TextEditingController(text: widget.animal?.peso.toString() ?? '');
     _vacunaController = TextEditingController();
@@ -39,7 +37,6 @@ class _AnimalFormViewState extends State<AnimalFormView> {
     if (widget.animal != null) {
       _especie = widget.animal!.especie;
       _vacunas = List.from(widget.animal!.vacunas);
-      // DEBUG
       if (widget.animal!.fechaNacimiento != null) {
         _fechaNacimiento = DateTime.tryParse(widget.animal!.fechaNacimiento!);
       }
@@ -54,7 +51,6 @@ class _AnimalFormViewState extends State<AnimalFormView> {
     super.dispose();
   }
 
-  /// Abre el selector de fecha
   Future<void> _seleccionarFecha(BuildContext context) async {
     final DateTime? picked = await showDatePicker(
       context: context,
@@ -69,7 +65,6 @@ class _AnimalFormViewState extends State<AnimalFormView> {
     }
   }
 
-  /// Agrega una vacuna a la lista local
   void _agregarVacuna() {
     final nombreVacuna = _vacunaController.text.trim();
     if (nombreVacuna.isNotEmpty) {
@@ -80,7 +75,6 @@ class _AnimalFormViewState extends State<AnimalFormView> {
     }
   }
 
-  /// Guarda el animal (crear o editar)
   void _guardar() async {
     if (_formKey.currentState!.validate()) {
       final animalesVM = context.read<AnimalesViewModel>();
@@ -92,7 +86,6 @@ class _AnimalFormViewState extends State<AnimalFormView> {
         'fecha_nacimiento': _fechaNacimiento?.toIso8601String().split('T')[0],
         'vacunas': _vacunas,
       };
-
 
       bool success;
       if (widget.animal == null) {
@@ -106,7 +99,7 @@ class _AnimalFormViewState extends State<AnimalFormView> {
           const SnackBar(content: Text('Guardado correctamente'), backgroundColor: Colors.green),
         );
         Navigator.pop(context);
-        if (widget.animal != null) Navigator.pop(context); // Volver hasta la lista si era detalle
+        if (widget.animal != null) Navigator.pop(context);
       } else if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(animalesVM.errorMessage ?? 'Error al guardar'), backgroundColor: Colors.red),
@@ -187,7 +180,7 @@ class _AnimalFormViewState extends State<AnimalFormView> {
               CustomButton(
                 text: 'Guardar',
                 isLoading: isLoading,
-                onPressed: isLoading ? () {} : _guardar, // Evitar null
+                onPressed: isLoading ? () {} : _guardar,
               ),
             ],
           ),

@@ -1,11 +1,10 @@
-//features/ganaderia/auth/presentation/views/login_view.dart
+// features/ganaderia/auth/presentation/views/login_view.dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../../animales/presentation/views/animales_list_view.dart';
 import '../viewmodels/auth_viewmodel.dart';
 import 'register_view.dart';
 
-/// Pantalla de inicio de sesión
 class LoginView extends StatefulWidget {
   const LoginView({super.key});
 
@@ -27,7 +26,6 @@ class _LoginViewState extends State<LoginView> {
 
   void _login() async {
     if (_formKey.currentState!.validate()) {
-      // context.read: llama al método sin suscribirse a cambios
       final authVM = context.read<AuthViewModel>();
       final success = await authVM.login(
         _emailController.text.trim(),
@@ -37,7 +35,6 @@ class _LoginViewState extends State<LoginView> {
       if (!mounted) return;
 
       if (success) {
-        // Navegar a la lista de animales reemplazando el login
         Navigator.of(context).pushReplacement(
           MaterialPageRoute(
             builder: (_) => const AnimalesListView(),
@@ -61,7 +58,6 @@ class _LoginViewState extends State<LoginView> {
 
     return Scaffold(
       body: Container(
-        // Gradiente de fondo verde oscuro a claro
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
@@ -74,13 +70,11 @@ class _LoginViewState extends State<LoginView> {
           child: SingleChildScrollView(
             child: Column(
               children: [
-                // HEADER con Stack — logo sobre gradiente
                 SizedBox(
                   height: size.height * 0.38,
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
-                      // Círculo decorativo de fondo
                       Positioned(
                         top: -40,
                         right: -40,
@@ -89,7 +83,7 @@ class _LoginViewState extends State<LoginView> {
                           height: 200,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: Colors.white.withOpacity(0.05),
+                            color: Colors.white.withValues(alpha: 0.05),
                           ),
                         ),
                       ),
@@ -101,15 +95,13 @@ class _LoginViewState extends State<LoginView> {
                           height: 150,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            color: Colors.white.withOpacity(0.05),
+                            color: Colors.white.withValues(alpha: 0.05),
                           ),
                         ),
                       ),
-                      // Logo y título centrados
                       Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          // Logo vaca con sombra
                           Container(
                             width: 100,
                             height: 100,
@@ -118,7 +110,7 @@ class _LoginViewState extends State<LoginView> {
                               shape: BoxShape.circle,
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.2),
+                                  color: Colors.black.withValues(alpha: 0.2),
                                   blurRadius: 20,
                                   offset: const Offset(0, 8),
                                 ),
@@ -143,7 +135,7 @@ class _LoginViewState extends State<LoginView> {
                             'Gestión de ganado inteligente',
                             style: TextStyle(
                               fontSize: 14,
-                              color: Colors.white.withOpacity(0.85),
+                              color: Colors.white.withValues(alpha: 0.85),
                               letterSpacing: 0.5,
                             ),
                           ),
@@ -152,8 +144,6 @@ class _LoginViewState extends State<LoginView> {
                     ],
                   ),
                 ),
-
-                // CARD BLANCA con el formulario
                 Container(
                   margin: const EdgeInsets.symmetric(horizontal: 24),
                   padding: const EdgeInsets.all(28),
@@ -162,7 +152,7 @@ class _LoginViewState extends State<LoginView> {
                     borderRadius: BorderRadius.circular(24),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.1),
+                        color: Colors.black.withValues(alpha: 0.1),
                         blurRadius: 30,
                         offset: const Offset(0, 10),
                       ),
@@ -190,8 +180,6 @@ class _LoginViewState extends State<LoginView> {
                           ),
                         ),
                         const SizedBox(height: 24),
-
-                        // Campo email
                         TextFormField(
                           controller: _emailController,
                           keyboardType: TextInputType.emailAddress,
@@ -206,11 +194,14 @@ class _LoginViewState extends State<LoginView> {
                             filled: true,
                             fillColor: const Color(0xFFF1F8E9),
                           ),
-                          validator: (value) => (value == null || value.isEmpty) ? 'Campo requerido' : null,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) return 'El correo es requerido';
+                            final emailRegex = RegExp(r'^[\w\.-]+@[\w\.-]+\.\w{2,}$');
+                            if (!emailRegex.hasMatch(value)) return 'Ingresa un correo válido (ej: nombre@email.com)';
+                            return null;
+                          },
                         ),
                         const SizedBox(height: 16),
-
-                        // Campo password
                         TextFormField(
                           controller: _passwordController,
                           obscureText: true,
@@ -225,11 +216,15 @@ class _LoginViewState extends State<LoginView> {
                             filled: true,
                             fillColor: const Color(0xFFF1F8E9),
                           ),
-                          validator: (value) => (value == null || value.isEmpty) ? 'Campo requerido' : null,
+                          validator: (value) {
+                            if (value == null || value.isEmpty) return 'La contraseña es requerida';
+                            if (value.length < 8) return 'Mínimo 8 caracteres';
+                            if (!value.contains(RegExp(r'[a-zA-Z]'))) return 'Debe contener al menos una letra';
+                            if (!value.contains(RegExp(r'[0-9]'))) return 'Debe contener al menos un número';
+                            return null;
+                          },
                         ),
                         const SizedBox(height: 28),
-
-                        // Botón con gradiente
                         Container(
                           width: double.infinity,
                           height: 52,
@@ -240,7 +235,7 @@ class _LoginViewState extends State<LoginView> {
                             borderRadius: BorderRadius.circular(12),
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFF2E7D32).withOpacity(0.4),
+                                color: const Color(0xFF2E7D32).withValues(alpha: 0.4),
                                 blurRadius: 12,
                                 offset: const Offset(0, 4),
                               ),
@@ -274,8 +269,6 @@ class _LoginViewState extends State<LoginView> {
                     ),
                   ),
                 ),
-
-                // Link a registro
                 const SizedBox(height: 20),
                 TextButton(
                   onPressed: () => Navigator.push(

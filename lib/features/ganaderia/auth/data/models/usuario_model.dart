@@ -1,4 +1,4 @@
-//features/ganaderia/auth/data/models/usuario_model.dart
+// features/ganaderia/auth/data/models/usuario_model.dart
 import '../../domain/entities/usuario_entity.dart';
 
 class UsuarioModel extends UsuarioEntity {

@@ -1,11 +1,10 @@
-//features/ganaderia/animales/presentation/views/animal_detail_view.dart
+// features/ganaderia/animales/presentation/views/animal_detail_view.dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../domain/entities/animal_entity.dart';
 import '../viewmodels/animales_viewmodel.dart';
 import 'animal_form_view.dart';
 
-/// Pantalla de detalle de un animal específico
 class AnimalDetailView extends StatelessWidget {
   final AnimalEntity animal;
 
@@ -27,8 +26,8 @@ class AnimalDetailView extends StatelessWidget {
               final animalesVM = context.read<AnimalesViewModel>();
               final success = await animalesVM.eliminarAnimal(animal.id);
               if (mounted && success) {
-                Navigator.pop(context); // Cerrar diálogo
-                Navigator.pop(context); // Volver a la lista
+                Navigator.pop(context);
+                Navigator.pop(context);
               }
             },
             child: const Text('Eliminar', style: TextStyle(color: Colors.red)),
@@ -38,7 +37,6 @@ class AnimalDetailView extends StatelessWidget {
     );
   }
 
-  // Atajo para usar mounted en un StatelessWidget (aunque no es lo ideal, aquí sirve)
   bool get mounted => true; 
 
   @override
@@ -47,7 +45,6 @@ class AnimalDetailView extends StatelessWidget {
       backgroundColor: const Color(0xFFF1F8E9),
       body: CustomScrollView(
         slivers: [
-          // Header con gradiente y emoji grande
           SliverAppBar(
             expandedHeight: 200,
             pinned: true,
@@ -88,14 +85,11 @@ class AnimalDetailView extends StatelessWidget {
               onPressed: () => Navigator.pop(context),
             ),
           ),
-
-          // Contenido
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
                 children: [
-                  // Card de información
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(20),
@@ -104,7 +98,7 @@ class AnimalDetailView extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.06),
+                          color: Colors.black.withValues(alpha: 0.06),
                           blurRadius: 10,
                           offset: const Offset(0, 4),
                         ),
@@ -132,10 +126,7 @@ class AnimalDetailView extends StatelessWidget {
                       ],
                     ),
                   ),
-
                   const SizedBox(height: 16),
-
-                  // Card de vacunas
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(20),
@@ -144,7 +135,7 @@ class AnimalDetailView extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withOpacity(0.06),
+                          color: Colors.black.withValues(alpha: 0.06),
                           blurRadius: 10,
                           offset: const Offset(0, 4),
                         ),
@@ -169,7 +160,7 @@ class AnimalDetailView extends StatelessWidget {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                               decoration: BoxDecoration(
-                                color: const Color(0xFF2E7D32).withOpacity(0.1),
+                                color: const Color(0xFF2E7D32).withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Text(
@@ -199,7 +190,7 @@ class AnimalDetailView extends StatelessWidget {
                                             color: const Color(0xFFF1F8E9),
                                             borderRadius: BorderRadius.circular(20),
                                             border: Border.all(
-                                              color: const Color(0xFF2E7D32).withOpacity(0.3),
+                                              color: const Color(0xFF2E7D32).withValues(alpha: 0.3),
                                             ),
                                           ),
                                           child: Text(
@@ -215,10 +206,7 @@ class AnimalDetailView extends StatelessWidget {
                       ],
                     ),
                   ),
-
                   const SizedBox(height: 24),
-
-                  // Botones de acción
                   Row(
                     children: [
                       Expanded(

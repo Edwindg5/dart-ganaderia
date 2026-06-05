@@ -1,4 +1,4 @@
-//features/ganaderia/auth/domain/entities/usuario_entity.dart
+// features/ganaderia/auth/domain/entities/usuario_entity.dart
 class UsuarioEntity {
   final int id;
   final String nombre;
