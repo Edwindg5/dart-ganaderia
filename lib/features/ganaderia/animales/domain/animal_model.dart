@@ -1,5 +1,4 @@
 //feature/ganaderia/animales/domain/animal_model.dart
-/// Modelo que representa a un Animal en el sistema
 class Animal {
   final int id;
   final String nombre;
@@ -17,7 +16,6 @@ class Animal {
     required this.vacunas,
   });
 
-  /// Crea una instancia de Animal desde un mapa JSON
   factory Animal.fromJson(Map<String, dynamic> json) {
     return Animal(
       id: json['id'],
@@ -29,7 +27,6 @@ class Animal {
     );
   }
 
-  /// Convierte la instancia de Animal a un mapa JSON para enviar a la API
   Map<String, dynamic> toJson() {
     return {
       'nombre': nombre,

@@ -6,6 +6,7 @@ import '../../../auth/presentation/views/login_view.dart';
 import '../viewmodels/animales_viewmodel.dart';
 import 'animal_detail_view.dart';
 import 'animal_form_view.dart';
+import '../../../auth/presentation/views/perfil_view.dart';
 
 class AnimalesListView extends StatefulWidget {
   const AnimalesListView({super.key});
@@ -43,7 +44,6 @@ class _AnimalesListViewState extends State<AnimalesListView> {
   @override
   Widget build(BuildContext context) {
     final animalesVM = context.watch<AnimalesViewModel>();
-    final authVM = context.read<AuthViewModel>();
 
     return Scaffold(
       backgroundColor: const Color(0xFFF1F8E9),
@@ -105,9 +105,18 @@ class _AnimalesListViewState extends State<AnimalesListView> {
             ),
             actions: [
               IconButton(
+                icon: const Icon(Icons.account_circle_outlined, color: Colors.white),
+                tooltip: 'Mi perfil',
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const PerfilView()),
+                ),
+              ),
+              IconButton(
                 icon: const Icon(Icons.logout, color: Colors.white),
+                tooltip: 'Cerrar sesión',
                 onPressed: () async {
-                  await authVM.logout();
+                  await context.read<AuthViewModel>().logout();
                   if (!mounted) return;
                   Navigator.of(context).pushAndRemoveUntil(
                     MaterialPageRoute(builder: (_) => const LoginView()),

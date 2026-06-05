@@ -1,5 +1,4 @@
 //features/ganaderia/auth/domain/auth_model.dart
-/// Modelo que representa a un Usuario en el sistema
 class Usuario {
   final int id;
   final String nombre;
@@ -13,7 +12,6 @@ class Usuario {
     required this.token,
   });
 
-  /// Crea una instancia de Usuario desde un mapa JSON
   factory Usuario.fromJson(Map<String, dynamic> json) {
     return Usuario(
       id: json['id'],
@@ -23,7 +21,6 @@ class Usuario {
     );
   }
 
-  /// Convierte la instancia de Usuario a un mapa JSON
   Map<String, dynamic> toJson() {
     return {
       'id': id,

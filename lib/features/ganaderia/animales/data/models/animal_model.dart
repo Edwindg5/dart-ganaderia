@@ -14,11 +14,21 @@ class AnimalModel extends AnimalEntity {
 
   factory AnimalModel.fromJson(Map<String, dynamic> json) {
     List<String> vacunasList = [];
+    
     if (json['vacunas'] != null) {
-      try {
-        vacunasList = List<String>.from(jsonDecode(json['vacunas'].toString()));
-      } catch (_) {
-        vacunasList = [];
+      final rawVacunas = json['vacunas'];
+      
+      if (rawVacunas is List) {
+        vacunasList = List<String>.from(rawVacunas.map((v) => v.toString()));
+      } else if (rawVacunas is String) {
+        try {
+          final decoded = jsonDecode(rawVacunas);
+          if (decoded is List) {
+            vacunasList = List<String>.from(decoded.map((v) => v.toString()));
+          }
+        } catch (_) {
+          vacunasList = [];
+        }
       }
     }
 

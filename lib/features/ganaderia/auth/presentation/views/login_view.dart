@@ -196,8 +196,7 @@ class _LoginViewState extends State<LoginView> {
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) return 'El correo es requerido';
-                            final emailRegex = RegExp(r'^[\w\.-]+@[\w\.-]+\.\w{2,}$');
-                            if (!emailRegex.hasMatch(value)) return 'Ingresa un correo válido (ej: nombre@email.com)';
+                            if (!value.contains('@')) return 'Ingresa un correo válido';
                             return null;
                           },
                         ),
@@ -218,9 +217,7 @@ class _LoginViewState extends State<LoginView> {
                           ),
                           validator: (value) {
                             if (value == null || value.isEmpty) return 'La contraseña es requerida';
-                            if (value.length < 8) return 'Mínimo 8 caracteres';
-                            if (!value.contains(RegExp(r'[a-zA-Z]'))) return 'Debe contener al menos una letra';
-                            if (!value.contains(RegExp(r'[0-9]'))) return 'Debe contener al menos un número';
+                            if (value.length < 6) return 'Mínimo 6 caracteres';
                             return null;
                           },
                         ),

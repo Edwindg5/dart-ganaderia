@@ -213,7 +213,7 @@ class _RegisterViewState extends State<RegisterView> {
                           validator: (value) {
                             if (value == null || value.isEmpty) return 'El correo es requerido';
                             final emailRegex = RegExp(r'^[\w\.-]+@[\w\.-]+\.\w{2,}$');
-                            if (!emailRegex.hasMatch(value)) return 'Ingresa un correo válido (ej: nombre@email.com)';
+                            if (!emailRegex.hasMatch(value)) return 'Correo inválido (ej: nombre@email.com)';
                             return null;
                           },
                         ),

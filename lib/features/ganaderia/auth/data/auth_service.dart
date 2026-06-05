@@ -3,9 +3,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../../../../core/constants/api_constants.dart';
 
-/// Servicio encargado de las llamadas HTTP relacionadas con la autenticación
 class AuthService {
-  /// Realiza la petición de login a la API
   Future<Map<String, dynamic>> login(String email, String password) async {
     try {
       final response = await http.post(
@@ -20,7 +18,6 @@ class AuthService {
     }
   }
 
-  /// Realiza la petición de registro a la API
   Future<Map<String, dynamic>> register(String nombre, String email, String password) async {
     try {
       final response = await http.post(

@@ -63,6 +63,7 @@ class AuthViewModel extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('token',  usuario.token);
     await prefs.setString('nombre', usuario.nombre);
+    await prefs.setString('email',  usuario.email);
   }
 
   void _setLoading(bool valor) {

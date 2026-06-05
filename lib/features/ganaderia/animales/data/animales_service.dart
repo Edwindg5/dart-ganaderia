@@ -4,9 +4,7 @@ import 'package:http/http.dart' as http;
 import '../../../../core/constants/api_constants.dart';
 import '../domain/animal_model.dart';
 
-/// Servicio para gestionar las operaciones CRUD de los animales mediante HTTP
 class AnimalesService {
-  /// Obtiene la lista de animales del usuario
   Future<List<Animal>> getAnimales(String token) async {
     try {
       final response = await http.get(
@@ -28,7 +26,6 @@ class AnimalesService {
     }
   }
 
-  /// Crea un nuevo animal
   Future<Animal> crearAnimal(String token, Map<String, dynamic> data) async {
     try {
       final response = await http.post(
@@ -50,7 +47,6 @@ class AnimalesService {
     }
   }
 
-  /// Actualiza un animal existente
   Future<Animal> actualizarAnimal(String token, int id, Map<String, dynamic> data) async {
     try {
       final response = await http.put(
@@ -72,7 +68,6 @@ class AnimalesService {
     }
   }
 
-  /// Elimina un animal por su ID
   Future<bool> eliminarAnimal(String token, int id) async {
     try {
       final response = await http.delete(
